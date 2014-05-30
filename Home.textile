@@ -1,0 +1,24 @@
+Welcome to the arduino_keypads wiki!
+
+Memory use comparisons for Keypad libraries with I2C I/O
+
+May 29, 2014 - G. D. (Joe) Young <jyoung@islandnet.com>
+
+Using the HelloKeypad example sketches as being essentially empty of useful
+code except for bringing in the Keypad libraries, the following code sizes
+are reported by the arduino 1.05 compilation:
+
+  library     HelloKeypad      I2C devices supported
+  -------        size          ---------------------
+Keypad alone    4046 bytes       none
+Keypad_I2C      6530           PCF8754, PCF8575, PCF8575C(needs pullups)
+Keypad_I2Ca     6842           PCA9554, PCA9555, PCA9534, PCA9539, TCA6408,
+                               TCA6416, others in family (may need pullups)
+Keypad_MCP      6626           MCP23008 (pullups needed)
+Keypad_MC16     6774           MCP23016 (pullups needed)
+Keypad_MC17     6858           MCP23017
+
+
+Adding the I2C I/O adds approx. 2500..2800 bytes to the code space in addition
+to that already needed for the keypad support.
+
