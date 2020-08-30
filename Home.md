@@ -1,4 +1,4 @@
-####Welcome to the arduino_keypads wiki!
+#### Welcome to the arduino_keypads wiki!
 
 The `arduino_keypads` libraries add I2C I/O to the Keypad library by using 
 parallel port expander ICs. Different ICs require subtly different versions
@@ -11,7 +11,7 @@ Different devices have more or less elaborate I2C access functions, and thus
 require different numbers of bytes of code space..as the following table
 indicates.
 
-####Memory use comparisons for Keypad libraries with I2C I/O
+#### Memory use comparisons for Keypad libraries with I2C I/O
 
 May 29, 2014 - G. D. (Joe) Young <jyoung@islandnet.com>
 
@@ -35,7 +35,7 @@ ___
 Adding the I2C I/O adds approx. 2500..2800 bytes to the code space in addition
 to that already needed for the keypad support.
 
-###`HelloKeypad` simple example program using PCF8574 I2C port expander
+### `HelloKeypad` simple example program using PCF8574 I2C port expander
 
 ```cpp
 
@@ -86,7 +86,6 @@ Notes:
 	-in setup Wire.begin( ) is added
 
 
-###Constructor arguments, function reference
-####Memory use comparisons for Keypad libraries with I2C I/O
+### Constructor arguments, function reference
 
 
