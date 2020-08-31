@@ -75,8 +75,7 @@ to that already needed for the keypad support.
 	  Serial.println(key);
 	  }
 	}
-	
-	```
+```
 	
 
 **Notes to `HelloKeypad_I2C` example:**
