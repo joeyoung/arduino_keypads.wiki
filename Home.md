@@ -75,22 +75,18 @@ to that already needed for the keypad support.
 	  Serial.println(key);
 	  }
 	}
-	
-	```
+```
 	
 
 **Notes to `HelloKeypad_I2C` example:**
 
-	* need to include the `Keypad_I2C.h` and `Wire.h` with `Keypad.h`
-	
-	* The constructor is the same as for Keypad, but has two extra arguments, the I2C
-	  address, and the device type
-	  
-	* in setup Wire.begin( ) is added
-	
-	* an example of added I2C port access functions is shown in last line of `setup( )`
-	  `kpd.pinState_set( )` returns the state of the whole port (and sets the value in
-	  private variable to keep track of pin changes).
+* need to include the `Keypad_I2C.h` and `Wire.h` with `Keypad.h`	
+* The constructor is the same as for Keypad, but has two extra arguments, the I2C
+  address, and the device type
+* in setup Wire.begin( ) is added
+* an example of added I2C port access functions is shown in last line of `setup( )`
+  `kpd.pinState_set( )` returns the state of the whole port (and sets the value in
+  private variable to keep track of pin changes).
 
 
 ### Constructor arguments
