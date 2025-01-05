@@ -1,7 +1,10 @@
 #### Welcome to the arduino_keypads wiki!
 
 The `arduino_keypads` libraries add I2C I/O to the Keypad library by using 
-parallel port expander ICs. Different ICs require subtly different versions
+parallel port expander ICs. Also, the library Keypad_MCS17 uses the SPI bus
+to connect with Keypad.
+
+Different ICs require subtly different versions
 of the I2C access functions to remain compatible with the `Keypad` base 
 library. Consequently, several versions of the library have been implemented.
 The user should just select the one library that supports the IC that is
@@ -14,6 +17,7 @@ indicates.
 #### Memory use comparisons for Keypad libraries with I2C I/O
 
 May 29, 2014 - G. D. (Joe) Young <jyoung@islandnet.com>
+ updated Jan 5/25 for sizes with arduino 1.8.9
 
 Using the `HelloKeypad` example sketches as being essentially empty of useful
 code except for bringing in the `Keypad` libraries, the following code sizes
@@ -23,13 +27,14 @@ are reported by the arduino 1.05 compilation:
 	|              | HelloKeypad     |                       |
     |  library     |     size        | I2C devices supported |
     |  :------:    | :-----------:   | :-------------------  |
-    |Keypad alone  |  4046 bytes     |  none                 |
-	|Keypad_I2C    |  6530           |PCF8754, PCF8575, PCF8575C(needs pullups)
-	|Keypad_I2Ca   |  6842           |PCA9554, PCA9555, PCA9534, PCA9539, TCA6408,
+    |Keypad alone  |  3116 bytes     |  none                 |
+	|Keypad_I2C    |  5164           |PCF8754, PCF8575, PCF8575C(needs pullups)
+	|Keypad_I2Ca   |  5646           |PCA9554, PCA9555, PCA9534, PCA9539, TCA6408,
 	|              |                 |TCA6416, others in family (may need pullups)
-	|Keypad_MCP    |  6626           |MCP23008 (pullups needed)
-	|Keypad_MC16   |  6774           |MCP23016 (pullups needed)
-	|Keypad_MC17   |  6858           |MCP23017
+	|Keypad_MCP    |  5446           |MCP23008 (pullups needed)
+	|Keypad_MC16   |  5594           |MCP23016 (pullups needed)
+	|Keypad_MC17   |  5590           |MCP23017
+	|Keypad_MCS17  |  4244           |MCP23S17 - SPI bus interface
 ___
 
 Adding the I2C I/O adds approx. 2500..2800 bytes to the code space in addition
@@ -100,6 +105,7 @@ The `Keypad_xxx` constructors are one of:
 	Keypad_MCP kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
 	Keypad_MC16 kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
 	Keypad_MC17 kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
+	Keypad_MCS17 kpd( makeKeypap(keys),rowPins,colPins,ROWS,COLs,CHIPNR,CSpin,spiref );
 ```
 
 The first 5 arguments are just those used to initialize the `Keypad` library. They setup the
@@ -107,6 +113,10 @@ library with the keymap definition and assign the row and column pin definitions
 pins. The 3 new arguments:
 
 `I2CADDR` -- specifies the device 7-bit address on the I2C bus
+
+`CHIPNR`  -- specifies the hardware address for one of a group of 23S17 using same SPI
+
+`CSpin`   -- specifies the arduino pin used for the chip select input used by 23S17 group
 
 `device` -- a literal naming the type of I2C port expander IC. Each library has definitions
 for the type(s) of IC the library supports. 
@@ -122,6 +132,10 @@ be omitted, in which case the object created defaults to using `Wire`.
 See the example `Hello_I2Cboth` for how to create an instance of the alternate I2C bus on the
 MKR ZERO or other SAMD processors. See also the tutorial  [Adding more Serial Interfaces to SAMD microcontrollers 
 (SERCOM)](https://www.arduino.cc/en/Tutorial/SamdSercom)
+
+Similarly, for the `Keypad_MCS17` library, `spiref` allows the specification of an alternate
+SPI interface for processors with more than one. The parameter may be omitted, it then
+defaults to using the arduino library `SPI.h`
 
 ### Function reference
 
