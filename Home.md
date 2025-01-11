@@ -172,3 +172,13 @@ These last two functions are not available in Keypad_I2C since the PCF8574/5 do 
 direction registers. Each bit in the direction register sets the direction of the 
 corresponding pin with 0 output, 1 input. Expander ports typically power on with all bits as inputs.
 
+The SPI bus interface implemented with `Keypad_MCS17` has an additional function to allow
+changing the SPI characteristics - `void kpdSettings( SPISettings kpd_set )`. The parameter
+`kpd_set` is a structure of type `SPISettings` defined by the SPI library. Since the
+`Keypad_MCS17` library is intended for the MCP23S17 chip, the settings are defaulted (in
+`begin( )`) to operate the IC at its maximum (10 MHz) speed and there is typically no need
+ to use the function. An example to set the SPI SCK speed to a lower value (4 MHz) is:
+ `keypad.kpdSettings( SPISettings(4000000, MSBFIRST, SPI_MODE0) );`
+
+
+
