@@ -34,7 +34,7 @@ are reported by the arduino 1.05 compilation:
 	|Keypad_MCP    |  5446           |MCP23008 (pullups needed)
 	|Keypad_MC16   |  5594           |MCP23016 (pullups needed)
 	|Keypad_MC17   |  5590           |MCP23017
-	|Keypad_MCS17  |  4244           |MCP23S17 - SPI bus interface
+	|Keypad_MCS17  |  4244           |MCP23S17, MCP23S18, MCP23S08, MCP23S09 - SPI bus
 ___
 
 Adding the I2C I/O adds approx. 2500..2800 bytes to the code space in addition
@@ -105,7 +105,7 @@ The `Keypad_xxx` constructors are one of:
 	Keypad_MCP kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
 	Keypad_MC16 kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
 	Keypad_MC17 kpd( makeKeymap(keys),rowPins,colPins,ROWS,COLS,I2CADDR,device,awiref );
-	Keypad_MCS17 kpd( makeKeypap(keys),rowPins,colPins,ROWS,COLs,CHIPNR,CSpin,spiref );
+	Keypad_MCS17 kpd( makeKeypap(keys),rowPins,colPins,ROWS,COLs,CHIPNR,CSpin,device,spiref );
 ```
 
 The first 5 arguments are just those used to initialize the `Keypad` library. They setup the
@@ -118,8 +118,8 @@ pins. The 3 new arguments:
 
 `CSpin`   -- specifies the arduino pin used for the chip select input used by 23S17 group
 
-`device` -- a literal naming the type of I2C port expander IC. Each library has definitions
-for the type(s) of IC the library supports. 
+`device` -- a literal naming the type of I2C or SPI port expander IC. Each library has
+ definitions for the type(s) of IC the library supports. 
 
 The value of the literal is either 1 or 2 and actually determines if the port is one 8-bit
 byte wide or two bytes wide when the devices in a family are register-compatible so that the
@@ -174,8 +174,8 @@ corresponding pin with 0 output, 1 input. Expander ports typically power on with
 
 The SPI bus interface implemented with `Keypad_MCS17` has an additional function to allow
 changing the SPI characteristics - `void kpdSettings( SPISettings kpd_set )`. The parameter
-`kpd_set` is a structure of type `SPISettings` defined by the SPI library. Since the
-`Keypad_MCS17` library is intended for the MCP23S17 chip, the settings are defaulted (in
+`kpd_set` is then a structure of type `SPISettings` defined by the SPI library. Since the
+`Keypad_MCS17` library is intended for the MCP23S17 and similar chips, the settings are defaulted (in
 `begin( )`) to operate the IC at its maximum (10 MHz) speed and there is typically no need
  to use the function. An example to set the SPI SCK speed to a lower value (4 MHz) is:
  `keypad.kpdSettings( SPISettings(4000000, MSBFIRST, SPI_MODE0) );`
